@@ -14,7 +14,7 @@ project/
 `-- README.md
 ```
 
-В корне также есть `pyproject.toml` и `uv.lock` для быстрой установки зависимостей через `uv`. Используется justfile для удобного выполнения команд.
+В корне лежат `pyproject.toml`, `uv.lock` и `justfile`. Зависимости ставятся через `uv`, команды запускаются через [just](https://github.com/casey/just).
 
 ## Состав работы
 
@@ -36,14 +36,16 @@ project/
 
 Похоже на historical bias в прошлых решениях найма, который перешёл в algorithmic bias.
 
-## Как запустить ноутбук
+## Как запустить
 
 ```bash
-uv sync
-uv run jupyter lab
+just install    # установить зависимости
+just notebook   # Jupyter Lab с ноутбуком аудита
 ```
 
-Далее открыть `notebooks/fairness_audit.ipynb` и выполнить ячейки по порядку.
+Другие команды: `just lab` (Lab без открытия файла), `just execute` (выполнить ноутбук без UI). Полный список — `just`.
+
+Далее выполнить ячейки в `notebooks/fairness_audit.ipynb` по порядку.
 
 ## План смягчения рисков (2 недели)
 
